@@ -36,5 +36,6 @@ const intro=await fs.readFile('public/brand/intro.gif');
 const constants={INTRO_BASE64:intro.toString('base64'),LOGO_BASE64:logo.toString('base64'),FONT_BASE64:font.toString('base64'),DISPLAY_PRODUCTS:displayProducts,IMAGE_FILES:imageFiles,MUSIC_JS:musicJS,AUDIO_FILES:audioFiles,AUDIO_TRACKS:audioTracks,HTML:html,CATALOGUE_CSV:csv,CATALOGUE_REVISION:revision,CATALOGUE_UPDATED_AT:new Date().toISOString()};
 await fs.rm('dist',{recursive:true,force:true});await fs.mkdir('dist/server',{recursive:true});await fs.mkdir('dist/.openai',{recursive:true});
 await fs.writeFile('dist/server/index.js',shared.replace(/^export /gm,'')+'\n'+Object.entries(constants).map(([key,value])=>'const '+key+'='+JSON.stringify(value)+';').join('\n')+'\n'+worker);
-await fs.copyFile('.openai/hosting.json','dist/.openai/hosting.json');
+// ChatGPT hosting metadata is optional for external deployments such as Cloudflare.
+if(existsSync('.openai/hosting.json'))await fs.copyFile('.openai/hosting.json','dist/.openai/hosting.json');
 console.log('Built '+catalogue.products.length+' products from catalogue.csv ('+revision.slice(0,12)+')');

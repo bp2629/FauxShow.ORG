@@ -1,0 +1,18 @@
+
+.site-cache/
+
+# Preserve full-resolution originals locally; publish optimized .web copies.
+public/images/*/*.png
+public/images/*/*.jpg
+public/images/*/*.jpeg
+public/images/*/*.webp
+
+.DS_Store
+node_modules/
+.cloudflare-build/
+.wrangler/
+.env
+.env.*
+.dev.vars
+
+dist/
