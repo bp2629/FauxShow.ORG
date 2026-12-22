@@ -15,6 +15,7 @@ export function checkoutSetupIssues(env){
   if(!['test','live'].includes(mode))issues.push('CHECKOUT_MODE must be test or live');
   if((env.STORE_CURRENCY||'usd').toLowerCase()!=='usd')issues.push('STORE_CURRENCY must be usd');
   if(env.SHIPPING_CENTS===undefined||!Number.isSafeInteger(Number(env.SHIPPING_CENTS))||Number(env.SHIPPING_CENTS)<0)issues.push('SHIPPING_CENTS must be a nonnegative integer');
+  if(env.STRIPE_AUTOMATIC_TAX==='true'&&!/^txcd_[0-9]{8}$/.test(env.PRODUCT_TAX_CODE||''))issues.push('PRODUCT_TAX_CODE must be configured before automatic tax is enabled');
   if(mode==='live'&&env.TAX_SETUP_CONFIRMED!=='true')issues.push('Live tax setup has not been confirmed');
   return issues;
 }
@@ -22,11 +23,12 @@ function settings(env){
   const mode=env.CHECKOUT_MODE||'test',currency=(env.STORE_CURRENCY||'usd').toLowerCase();
   let origin;try{origin=new URL(env.STORE_URL).origin;}catch{return null;}
   if(mode==='live'&&env.TAX_SETUP_CONFIRMED!=='true')return null;
+  if(env.STRIPE_AUTOMATIC_TAX==='true'&&!/^txcd_[0-9]{8}$/.test(env.PRODUCT_TAX_CODE||''))return null;
   if(!env.DB||!env.STRIPE_WEBHOOK_SECRET||!new RegExp('^(sk|rk)_'+mode+'_').test(env.STRIPE_SECRET_KEY||'')||!['test','live'].includes(mode)||currency!=='usd'||!/^https:\/\//.test(origin))return null;
   const shipping=Number(env.SHIPPING_CENTS);
   if(env.SHIPPING_CENTS===undefined||!Number.isSafeInteger(shipping)||shipping<0)return null;
   let alternateOrigin;try{alternateOrigin=new URL(env.STORE_ALTERNATE_ORIGIN).origin;}catch{}
-  return {mode,currency,origin,alternateOrigin,shipping,automaticTax:env.STRIPE_AUTOMATIC_TAX==='true'};
+  return {mode,currency,origin,alternateOrigin,shipping,taxCode:env.PRODUCT_TAX_CODE||null,automaticTax:env.STRIPE_AUTOMATIC_TAX==='true'};
 }
 export function validateCart(cart,products){
   if(!Array.isArray(cart)||!cart.length||cart.length>30)throw new CheckoutError('Your cart must contain between 1 and 30 selections.');
@@ -50,8 +52,9 @@ export function validateCart(cart,products){
 const CHECKOUT_BRANDING={display_name:'Faux Show',background_color:'#FEFBE6',button_color:'#111111',border_style:'rectangular',font_family:'inconsolata'};
 function checkoutParams(id,items,config,expires){
   return {mode:'payment',allowed_payment_method_types:['card'],branding_settings:{...CHECKOUT_BRANDING,logo:{type:'url',url:config.origin+'/brand/cursive-logo.png'}},client_reference_id:id,metadata:{order_id:id,store:'fauxshow'},
-    line_items:items.map(i=>({quantity:i.qty,price_data:{currency:config.currency,unit_amount:i.unitAmount,product_data:{name:i.name,description:'Size: '+i.size+(i.option?' | '+i.optionName+': '+i.option:''),metadata:{product_id:i.id,size:i.size,option:i.option}}}})),
+    line_items:items.map(i=>({quantity:i.qty,price_data:{currency:config.currency,tax_behavior:'exclusive',unit_amount:i.unitAmount,product_data:{...(config.taxCode?{tax_code:config.taxCode}:{}),name:i.name,description:'Size: '+i.size+(i.option?' | '+i.optionName+': '+i.option:''),metadata:{product_id:i.id,size:i.size,option:i.option}}}})),
     shipping_address_collection:{allowed_countries:['US']},shipping_options:[{shipping_rate_data:{display_name:config.shipping===0?'Free US shipping':'US shipping',type:'fixed_amount',fixed_amount:{amount:config.shipping,currency:config.currency}}}],
+    custom_text:{submit:{message:'Orders prepared in 1–2 business days. Returns are not currently accepted. [Shipping]('+config.origin+'/#shipping) · [Returns]('+config.origin+'/#returns) · [Privacy]('+config.origin+'/#privacy)'}},
     automatic_tax:{enabled:config.automaticTax},billing_address_collection:'required',expires_at:expires,
     success_url:config.origin+'/?checkout=success#order/'+id,cancel_url:config.origin+'/?checkout=cancel&order='+id+'#cart'};
 }

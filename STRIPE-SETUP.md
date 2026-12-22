@@ -39,7 +39,7 @@ Do not paste it into chat, GitHub, an ordinary public environment variable, or t
 In Stripe's same test mode/sandbox, open Workbench → Webhooks (or Developers → Webhooks) → Add destination. Choose events from **your account**, a webhook endpoint, and enter:
 
 ```
-https://fauxshow.org/api/stripe/webhook
+https://www.fauxshow.org/api/stripe/webhook
 ```
 
 Select these events:
@@ -60,8 +60,8 @@ Payments are limited to cards (including eligible card wallets); delayed bank-pa
 
 Check `wrangler.jsonc` contains your real D1 database ID and these existing settings:
 
-- `STORE_URL`: `https://fauxshow.org`
-- `STORE_ALTERNATE_ORIGIN`: `https://www.fauxshow.org` (allows checkout from either hostname)
+- `STORE_URL`: `https://www.fauxshow.org`
+- `STORE_ALTERNATE_ORIGIN`: `https://fauxshow.org` (allows checkout from either hostname)
 - `CHECKOUT_MODE`: `test`
 - `STORE_CURRENCY`: `usd`
 - `SHIPPING_CENTS`: `0`
@@ -71,7 +71,7 @@ Commit the changes in GitHub Desktop and Push origin. Cloudflare's build remains
 
 ## 5. Test before accepting real payments
 
-Open **https://fauxshow.org**, add an in-stock size to the cart, then Checkout. Use Stripe's test card **4242 4242 4242 4242**, a future expiry, and any CVC, with a US shipping address. Never use a real card in test mode.
+Open **https://www.fauxshow.org**, add an in-stock size to the cart, then Checkout. Use Stripe's test card **4242 4242 4242 4242**, a future expiry, and any CVC, with a US shipping address. Never use a real card in test mode.
 
 Confirm:
 
@@ -113,18 +113,6 @@ The code uses Cloudflare Workers and D1; stay on their free plans and monitor us
 
 Official references: [Checkout Sessions](https://docs.stripe.com/api/checkout/sessions/create), [limited inventory](https://docs.stripe.com/payments/checkout/managing-limited-inventory), [fulfilment](https://docs.stripe.com/checkout/fulfillment), [D1 batches](https://developers.cloudflare.com/d1/worker-api/d1-database/).
 
-## Temporary testing while domain DNS is pending
-
-The current configuration uses `https://fauxshow-org.ben-parker5531.workers.dev` as `STORE_URL`, with `workers_dev: true`. The Worker name is `fauxshow-org`. Use this address for the storefront and edit the existing sandbox webhook endpoint URL to:
-
-```text
-https://fauxshow-org.ben-parker5531.workers.dev/api/stripe/webhook
-```
-
-Keep the same event selections and Snapshot payload format. Editing the URL of the existing destination keeps its signing secret; if you create a different destination or rotate the secret, update `STRIPE_WEBHOOK_SECRET` in the actual `fauxshow-org` Worker's runtime secrets. Both Stripe secrets must be saved on that Worker.
-
-After nameservers are verified and the custom domain works, change `STORE_URL` back to `https://fauxshow.org` and `STORE_ALTERNATE_ORIGIN` back to `https://www.fauxshow.org`, update the existing sandbox webhook URL to the domain, and deploy. Do this separately from switching Stripe to live mode.
-
 ## Checkout branding
 
 New Checkout Sessions apply Faux Show branding in `worker/commerce.mjs`: cream `#FEFBE6`, near-black `#111111` buttons, rectangular controls, Inconsolata monospace text, and the existing `/brand/cursive-logo.png` logo on the current store origin. Stripe's full-page Checkout supports selected fonts rather than the site's uploaded TTF. The original logo is used unchanged, including its white background. These per-session settings override the corresponding Dashboard defaults for this checkout; receipt and business-wide branding remain managed in Stripe.
@@ -133,7 +121,7 @@ Open a **new** checkout after deploying branding changes. Existing open Sessions
 
 ## Custom domain checkout
 
-The current checkout origin is `https://www.fauxshow.org`, with `https://fauxshow.org` as an alternate allowed origin. The `www` hostname has been verified to serve the updated storefront over HTTPS. Also attach `fauxshow.org` under the existing `fauxshow-org` Worker's Settings → Domains & Routes → Add → Custom Domain; do not add an arbitrary A record manually.
+The current checkout origin is `https://www.fauxshow.org`, with `https://fauxshow.org` as an alternate allowed origin. The `www` hostname has been verified to serve the updated storefront over HTTPS. Both custom hostnames should remain attached to the existing `fauxshow-org` Worker; do not add an arbitrary A record manually.
 
 Edit the existing **sandbox** webhook destination URL to:
 
@@ -142,3 +130,7 @@ https://www.fauxshow.org/api/stripe/webhook
 ```
 
 Keep the same events, Snapshot format, and signing secret. Push the configuration change and test from the `www` domain. The workers.dev URL stays enabled for previews, but is no longer an allowed checkout origin. This domain change does not enable live payments or tax collection.
+
+## Launch readiness update
+
+Use [LAUNCH.md](LAUNCH.md) as the current launch checklist. The business is Cabeza Skateboards Limited Liability Company, an Idaho single-member LLC, and orders are packed/shipped from New York. Both states' actual registration requirements must be reviewed; the earlier New York-only checklist was written before the LLC's state was clarified. Taxes and live payments remain disabled. Clothing tax-code preparation, Checkout policy links and the new privacy notice are ready to publish, but do not complete government registration or Stripe account activation.

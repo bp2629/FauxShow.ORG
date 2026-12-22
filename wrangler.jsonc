@@ -13,7 +13,8 @@
     "SHIPPING_CENTS": "0",
     "CHECKOUT_MODE": "test",
     "STRIPE_AUTOMATIC_TAX": "false",
-    "STORE_ALTERNATE_ORIGIN": "https://fauxshow.org"
+    "STORE_ALTERNATE_ORIGIN": "https://fauxshow.org",
+    "PRODUCT_TAX_CODE": "txcd_30011000"
   },
   "triggers": {
     "crons": [

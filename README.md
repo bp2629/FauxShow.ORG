@@ -58,3 +58,9 @@ See [STRIPE-SETUP.md](STRIPE-SETUP.md) for test keys, the D1 database, webhook s
 ## Customer information
 
 Footer links open `#shipping`, `#returns`, and `#contact`. Their text is in the `information` object inside `public/index.html`. Shipping is free within the US, with 1–2 business days to prepare orders (not a delivery estimate). Returns are not currently accepted; customers with damaged or incorrect orders are directed to support, with applicable legal rights preserved. Support email: ben.parker5531@gmail.com. A short preparation and returns notice also appears in the cart before checkout.
+
+## Launch and operation
+
+See [LAUNCH.md](LAUNCH.md) for the current business details, the remaining account/tax steps, live-mode switch, receipts and manual fulfilment/tracking workflow. The operator is Cabeza Skateboards Limited Liability Company (Idaho LLC), with packing/shipping in New York. The privacy notice is at `#privacy` and includes the store's actual browser storage and service-provider practices. The order result page shows the order reference and support contact.
+
+`PRODUCT_TAX_CODE` in `wrangler.jsonc` is prepared for Stripe's verified Clothing & Footwear category (`txcd_30011000`). Prices are tax-exclusive. This does not turn tax collection on: `STRIPE_AUTOMATIC_TAX` remains `false`, and `CHECKOUT_MODE` remains `test`. Review registrations and category applicability before enabling automatic tax/live checkout.

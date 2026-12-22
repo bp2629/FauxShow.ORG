@@ -20,7 +20,7 @@ function setup(){
      keys.set(options.idempotencyKey,id);sessions.set(id,session);return session;
    },async retrieve(id){assert.ok(sessions.has(id));return sessions.get(id)},async expire(id){const s=sessions.get(id);if(s.status!=='open')throw Error('Already completed');s.status='expired';return s}
  }}};
- const env={DB:db,STORE_URL:'https://fauxshow.org',CHECKOUT_MODE:'test',STORE_CURRENCY:'usd',SHIPPING_CENTS:'0',STRIPE_SECRET_KEY:'sk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture'};
+ const env={DB:db,STORE_URL:'https://fauxshow.org',CHECKOUT_MODE:'test',STORE_CURRENCY:'usd',SHIPPING_CENTS:'0',PRODUCT_TAX_CODE:'txcd_30011000',STRIPE_SECRET_KEY:'sk_test_fixture',STRIPE_WEBHOOK_SECRET:'whsec_fixture'};
  const products=[{id:'tee',name:'Tee',price:58,sizes:['s'],stock:{s:1},total:1,options:[],optionName:'',variantStock:null}];
  const commerce=createCommerce({makeStripe:()=>stripe});
  const request=(path,body)=>new Request('https://fauxshow.org'+path,body?{method:'POST',headers:{Origin:'https://fauxshow.org','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1'},body:JSON.stringify(body)}:{});
@@ -127,4 +127,20 @@ test('setup diagnostics identify missing configuration without exposing secret v
  assert.deepEqual(data.checkout.setupIssues,['STRIPE_WEBHOOK_SECRET is missing']);
  assert.ok(!JSON.stringify(data).includes('whsec_do_not_expose'));
  assert.ok(!JSON.stringify(data).includes('sk_test_fixture'));
+});
+test('prepared clothing tax settings keep catalogue prices tax-exclusive and respect the tax enable switch',async()=>{
+ const t=setup();t.env.STRIPE_AUTOMATIC_TAX='true';
+ assert.equal((await t.fetch('/api/checkout',t.checkout())).status,200);
+ const params=t.calls[0];assert.equal(params.automatic_tax.enabled,true);
+ assert.equal(params.line_items[0].price_data.tax_behavior,'exclusive');
+ assert.equal(params.line_items[0].price_data.product_data.tax_code,'txcd_30011000');
+ assert.equal(params.line_items[0].price_data.unit_amount,5800);
+ assert.ok(params.custom_text.submit.message.includes('https://fauxshow.org/#privacy'));
+});
+test('automatic tax cannot be enabled without a configured product tax code',async()=>{
+ const t=setup();t.env.STRIPE_AUTOMATIC_TAX='true';delete t.env.PRODUCT_TAX_CODE;
+ const data=await(await t.fetch('/api/catalogue')).json();
+ assert.equal(data.checkout.available,false);
+ assert.ok(data.checkout.setupIssues.includes('PRODUCT_TAX_CODE must be configured before automatic tax is enabled'));
+ assert.equal((await t.fetch('/api/checkout',t.checkout())).status,503);
 });
