@@ -1,0 +1,177 @@
+{
+  "holy-wool-knit-sweater": {
+    "cover": {
+      "name": "1Front.png",
+      "path": "public/images/holy-wool-knit-sweater/.web/c4bc4906246c8c868bce.webp",
+      "url": "/images/holy-wool-knit-sweater/c4bc4906246c8c868bce.webp"
+    },
+    "gallery": [
+      {
+        "name": "1Front.png",
+        "path": "public/images/holy-wool-knit-sweater/.web/c4bc4906246c8c868bce.webp",
+        "url": "/images/holy-wool-knit-sweater/c4bc4906246c8c868bce.webp"
+      },
+      {
+        "name": "2Back.png",
+        "path": "public/images/holy-wool-knit-sweater/.web/c4a0b4d278d8819ca742.webp",
+        "url": "/images/holy-wool-knit-sweater/c4a0b4d278d8819ca742.webp"
+      },
+      {
+        "name": "3Detail.png",
+        "path": "public/images/holy-wool-knit-sweater/.web/e76c8f49f265f1f31691.webp",
+        "url": "/images/holy-wool-knit-sweater/e76c8f49f265f1f31691.webp"
+      }
+    ]
+  },
+  "linen-tee": {
+    "cover": {
+      "name": "1Front.png",
+      "path": "public/images/linen-tee/.web/e82169048814babee877.webp",
+      "url": "/images/linen-tee/e82169048814babee877.webp"
+    },
+    "gallery": [
+      {
+        "name": "1Front.png",
+        "path": "public/images/linen-tee/.web/e82169048814babee877.webp",
+        "url": "/images/linen-tee/e82169048814babee877.webp"
+      },
+      {
+        "name": "2Back.png",
+        "path": "public/images/linen-tee/.web/1601db56f1239f087bf1.webp",
+        "url": "/images/linen-tee/1601db56f1239f087bf1.webp"
+      },
+      {
+        "name": "3Detail.png",
+        "path": "public/images/linen-tee/.web/2cd275cfb364570ffe2e.webp",
+        "url": "/images/linen-tee/2cd275cfb364570ffe2e.webp"
+      },
+      {
+        "name": "4Detail.png",
+        "path": "public/images/linen-tee/.web/e26b328a214641f2ab4b.webp",
+        "url": "/images/linen-tee/e26b328a214641f2ab4b.webp"
+      }
+    ]
+  },
+  "red-selvedge-jeans": {
+    "cover": {
+      "name": "1Front.png",
+      "path": "public/images/red-selvedge-jeans/.web/5fa3d6744b7d2d68390c.webp",
+      "url": "/images/red-selvedge-jeans/5fa3d6744b7d2d68390c.webp"
+    },
+    "gallery": [
+      {
+        "name": "1Front.png",
+        "path": "public/images/red-selvedge-jeans/.web/5fa3d6744b7d2d68390c.webp",
+        "url": "/images/red-selvedge-jeans/5fa3d6744b7d2d68390c.webp"
+      },
+      {
+        "name": "2Back.png",
+        "path": "public/images/red-selvedge-jeans/.web/b0bff00620453ec484e1.webp",
+        "url": "/images/red-selvedge-jeans/b0bff00620453ec484e1.webp"
+      },
+      {
+        "name": "3Detail copy.png",
+        "path": "public/images/red-selvedge-jeans/.web/956c02b5816b38f276ec.webp",
+        "url": "/images/red-selvedge-jeans/956c02b5816b38f276ec.webp"
+      },
+      {
+        "name": "4detail.png",
+        "path": "public/images/red-selvedge-jeans/.web/a71830d9573d2a5307ac.webp",
+        "url": "/images/red-selvedge-jeans/a71830d9573d2a5307ac.webp"
+      },
+      {
+        "name": "5detail.png",
+        "path": "public/images/red-selvedge-jeans/.web/7507fffbdfa2218db581.webp",
+        "url": "/images/red-selvedge-jeans/7507fffbdfa2218db581.webp"
+      },
+      {
+        "name": "6detail.png",
+        "path": "public/images/red-selvedge-jeans/.web/d2bde44ae0f815c68f2f.webp",
+        "url": "/images/red-selvedge-jeans/d2bde44ae0f815c68f2f.webp"
+      }
+    ]
+  },
+  "skate-selvedge-jeans": {
+    "cover": {
+      "name": "1Front.png",
+      "path": "public/images/skate-selvedge-jeans/.web/f036c220a5226dd97f77.webp",
+      "url": "/images/skate-selvedge-jeans/f036c220a5226dd97f77.webp"
+    },
+    "gallery": [
+      {
+        "name": "1Front.png",
+        "path": "public/images/skate-selvedge-jeans/.web/f036c220a5226dd97f77.webp",
+        "url": "/images/skate-selvedge-jeans/f036c220a5226dd97f77.webp"
+      },
+      {
+        "name": "2Back.png",
+        "path": "public/images/skate-selvedge-jeans/.web/76b397fbd75418b840b6.webp",
+        "url": "/images/skate-selvedge-jeans/76b397fbd75418b840b6.webp"
+      },
+      {
+        "name": "3detail.png",
+        "path": "public/images/skate-selvedge-jeans/.web/e6c51138a007f362b83b.webp",
+        "url": "/images/skate-selvedge-jeans/e6c51138a007f362b83b.webp"
+      },
+      {
+        "name": "4detail.png",
+        "path": "public/images/skate-selvedge-jeans/.web/b0a9734178ac7353f551.webp",
+        "url": "/images/skate-selvedge-jeans/b0a9734178ac7353f551.webp"
+      },
+      {
+        "name": "5detail.png",
+        "path": "public/images/skate-selvedge-jeans/.web/35a7de5295702821d4d5.webp",
+        "url": "/images/skate-selvedge-jeans/35a7de5295702821d4d5.webp"
+      },
+      {
+        "name": "6detail.png",
+        "path": "public/images/skate-selvedge-jeans/.web/75cc4681fedea80eb9fe.webp",
+        "url": "/images/skate-selvedge-jeans/75cc4681fedea80eb9fe.webp"
+      },
+      {
+        "name": "7detail.png",
+        "path": "public/images/skate-selvedge-jeans/.web/f29a0b458049c5ae13f0.webp",
+        "url": "/images/skate-selvedge-jeans/f29a0b458049c5ae13f0.webp"
+      },
+      {
+        "name": "8detail.png",
+        "path": "public/images/skate-selvedge-jeans/.web/0b36198051b5d825aff3.webp",
+        "url": "/images/skate-selvedge-jeans/0b36198051b5d825aff3.webp"
+      },
+      {
+        "name": "9Detail.png",
+        "path": "public/images/skate-selvedge-jeans/.web/7550d806ebc21b4903ed.webp",
+        "url": "/images/skate-selvedge-jeans/7550d806ebc21b4903ed.webp"
+      }
+    ]
+  },
+  "unicorn-tee": {
+    "cover": {
+      "name": "1front.png",
+      "path": "public/images/unicorn-tee/.web/9f7509abd30ba16991fd.webp",
+      "url": "/images/unicorn-tee/9f7509abd30ba16991fd.webp"
+    },
+    "gallery": [
+      {
+        "name": "1front.png",
+        "path": "public/images/unicorn-tee/.web/9f7509abd30ba16991fd.webp",
+        "url": "/images/unicorn-tee/9f7509abd30ba16991fd.webp"
+      },
+      {
+        "name": "2Back.png",
+        "path": "public/images/unicorn-tee/.web/7df4e4d943b88ca23638.webp",
+        "url": "/images/unicorn-tee/7df4e4d943b88ca23638.webp"
+      },
+      {
+        "name": "3detail.png",
+        "path": "public/images/unicorn-tee/.web/c637335f9ddc1ca09d21.webp",
+        "url": "/images/unicorn-tee/c637335f9ddc1ca09d21.webp"
+      },
+      {
+        "name": "4detail.png",
+        "path": "public/images/unicorn-tee/.web/bb30358bc752bf30f604.webp",
+        "url": "/images/unicorn-tee/bb30358bc752bf30f604.webp"
+      }
+    ]
+  }
+}
