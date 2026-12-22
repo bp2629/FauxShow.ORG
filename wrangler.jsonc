@@ -8,7 +8,7 @@
     "run_worker_first": true
   },
   "vars": {
-    "STORE_URL": "https://fauxshow-org.ben-parker5531.workers.dev",
+    "STORE_URL": "https://www.fauxshow.org",
     "STORE_CURRENCY": "usd",
     "SHIPPING_CENTS": "0",
     "CHECKOUT_MODE": "test",

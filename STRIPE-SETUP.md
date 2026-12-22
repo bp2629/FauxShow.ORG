@@ -130,3 +130,15 @@ After nameservers are verified and the custom domain works, change `STORE_URL` b
 New Checkout Sessions apply Faux Show branding in `worker/commerce.mjs`: cream `#FEFBE6`, near-black `#111111` buttons, rectangular controls, Inconsolata monospace text, and the existing `/brand/cursive-logo.png` logo on the current store origin. Stripe's full-page Checkout supports selected fonts rather than the site's uploaded TTF. The original logo is used unchanged, including its white background. These per-session settings override the corresponding Dashboard defaults for this checkout; receipt and business-wide branding remain managed in Stripe.
 
 Open a **new** checkout after deploying branding changes. Existing open Sessions retain their original appearance. Return using Checkout's back button to cancel the preview and release the reserved items. The logo URL follows the checkout origin, including the temporary workers.dev address.
+
+## Custom domain checkout
+
+The current checkout origin is `https://www.fauxshow.org`, with `https://fauxshow.org` as an alternate allowed origin. The `www` hostname has been verified to serve the updated storefront over HTTPS. Also attach `fauxshow.org` under the existing `fauxshow-org` Worker's Settings → Domains & Routes → Add → Custom Domain; do not add an arbitrary A record manually.
+
+Edit the existing **sandbox** webhook destination URL to:
+
+```text
+https://www.fauxshow.org/api/stripe/webhook
+```
+
+Keep the same events, Snapshot format, and signing secret. Push the configuration change and test from the `www` domain. The workers.dev URL stays enabled for previews, but is no longer an allowed checkout origin. This domain change does not enable live payments or tax collection.
