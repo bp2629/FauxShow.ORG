@@ -26,7 +26,7 @@ Use one method for this initial schema setup. Applying this initial SQL again is
 
 Open Stripe's **test mode or sandbox**, then Developers → API keys. Copy the **secret** key starting `sk_test_` or `rk_test_`.
 
-In Cloudflare → Workers & Pages → faux-show-store → Settings → Variables and Secrets → Add, add it as type **Secret** with name:
+In Cloudflare → Workers & Pages → fauxshow-org → Settings → Variables and Secrets → Add, add it as type **Secret** with name:
 
 ```
 STRIPE_SECRET_KEY
@@ -112,3 +112,15 @@ Checkout requests have a modest per-IP limit. Ambiguous Stripe API failures keep
 The code uses Cloudflare Workers and D1; stay on their free plans and monitor usage limits. Stripe payment processing and optional tax services have their own usage charges.
 
 Official references: [Checkout Sessions](https://docs.stripe.com/api/checkout/sessions/create), [limited inventory](https://docs.stripe.com/payments/checkout/managing-limited-inventory), [fulfilment](https://docs.stripe.com/checkout/fulfillment), [D1 batches](https://developers.cloudflare.com/d1/worker-api/d1-database/).
+
+## Temporary testing while domain DNS is pending
+
+The current configuration uses `https://fauxshow-org.ben-parker5531.workers.dev` as `STORE_URL`, with `workers_dev: true`. The Worker name is `fauxshow-org`. Use this address for the storefront and edit the existing sandbox webhook endpoint URL to:
+
+```text
+https://fauxshow-org.ben-parker5531.workers.dev/api/stripe/webhook
+```
+
+Keep the same event selections and Snapshot payload format. Editing the URL of the existing destination keeps its signing secret; if you create a different destination or rotate the secret, update `STRIPE_WEBHOOK_SECRET` in the actual `fauxshow-org` Worker's runtime secrets. Both Stripe secrets must be saved on that Worker.
+
+After nameservers are verified and the custom domain works, change `STORE_URL` back to `https://fauxshow.org` and `STORE_ALTERNATE_ORIGIN` back to `https://www.fauxshow.org`, update the existing sandbox webhook URL to the domain, and deploy. Do this separately from switching Stripe to live mode.

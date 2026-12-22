@@ -1,5 +1,5 @@
 {
-  "name": "faux-show-store",
+  "name": "fauxshow-org",
   "main": ".cloudflare-build/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
@@ -8,12 +8,12 @@
     "run_worker_first": true
   },
   "vars": {
-    "STORE_URL": "https://fauxshow.org",
+    "STORE_URL": "https://fauxshow-org.ben-parker5531.workers.dev",
     "STORE_CURRENCY": "usd",
     "SHIPPING_CENTS": "0",
     "CHECKOUT_MODE": "test",
     "STRIPE_AUTOMATIC_TAX": "false",
-    "STORE_ALTERNATE_ORIGIN": "https://www.fauxshow.org"
+    "STORE_ALTERNATE_ORIGIN": "https://fauxshow.org"
   },
   "triggers": {
     "crons": [
@@ -27,5 +27,6 @@
       "database_id": "2e5fa138-ddc1-4507-a506-fcf7d3a1f504",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "workers_dev": true
 }

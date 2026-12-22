@@ -7,7 +7,7 @@ The GitHub connection and domain are not yet configured by these files.
 
 1. Publish this project’s source to the target repository. Include `public/images/manifest.json`, each product’s optimized `.web` photos, the five MP3s, brand assets, fonts, and the source files. Original product photos remain local.
 2. In Cloudflare Workers & Pages, import the GitHub repository. Select the production branch (normally main).
-3. Set root directory to the repository folder containing package.json. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Use Worker name `faux-show-store`, matching wrangler.jsonc. Standard npm dependency installation must be enabled.
+3. Set root directory to the repository folder containing package.json. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Use Worker name `fauxshow-org`, matching wrangler.jsonc. Standard npm dependency installation must be enabled.
 4. Deploy and test the workers.dev address. No Sites credentials or R2 binding are needed: photos, fonts, GIF and music are served as static assets. No Python installation is needed for deployment; builds use the committed optimized photo manifest.
 5. Add fauxshow.org in the Worker’s Settings → Domains & Routes → Custom Domain. Configure www to redirect to the primary address if desired.
 6. Push future edits to the production branch to deploy automatically.
