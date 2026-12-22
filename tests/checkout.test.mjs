@@ -118,3 +118,12 @@ test('restricted test keys are accepted while live and publishable keys stay blo
    assert.equal((await t.fetch('/api/checkout',t.checkout())).status,503);
  }
 });
+test('setup diagnostics identify missing configuration without exposing secret values',async()=>{
+ const t=setup();delete t.env.STRIPE_WEBHOOK_SECRET;
+ t.env.STRIPE_WEBHOOK_SECRE='whsec_do_not_expose';
+ const data=await(await t.fetch('/api/catalogue')).json();
+ assert.equal(data.checkout.available,false);
+ assert.deepEqual(data.checkout.setupIssues,['STRIPE_WEBHOOK_SECRET is missing']);
+ assert.ok(!JSON.stringify(data).includes('whsec_do_not_expose'));
+ assert.ok(!JSON.stringify(data).includes('sk_test_fixture'));
+});

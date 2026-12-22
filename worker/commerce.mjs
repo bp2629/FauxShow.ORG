@@ -5,6 +5,19 @@ const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}
 const now=()=>Math.floor(Date.now()/1000);
 class CheckoutError extends Error {constructor(message,status=400){super(message);this.status=status;}}
 const stripeClient=env=>new Stripe(env.STRIPE_SECRET_KEY,{httpClient:Stripe.createFetchHttpClient(),maxNetworkRetries:2,timeout:15000});
+export function checkoutSetupIssues(env){
+  const issues=[],mode=env.CHECKOUT_MODE||'test';
+  if(!env.DB)issues.push('DB binding is missing');
+  if(!env.STRIPE_SECRET_KEY)issues.push('STRIPE_SECRET_KEY is missing');
+  else if(!new RegExp('^(sk|rk)_'+mode+'_').test(env.STRIPE_SECRET_KEY))issues.push('STRIPE_SECRET_KEY does not match checkout mode');
+  if(!env.STRIPE_WEBHOOK_SECRET)issues.push('STRIPE_WEBHOOK_SECRET is missing');
+  try{if(new URL(env.STORE_URL).protocol!=='https:')throw Error();}catch{issues.push('STORE_URL must be a valid HTTPS address');}
+  if(!['test','live'].includes(mode))issues.push('CHECKOUT_MODE must be test or live');
+  if((env.STORE_CURRENCY||'usd').toLowerCase()!=='usd')issues.push('STORE_CURRENCY must be usd');
+  if(env.SHIPPING_CENTS===undefined||!Number.isSafeInteger(Number(env.SHIPPING_CENTS))||Number(env.SHIPPING_CENTS)<0)issues.push('SHIPPING_CENTS must be a nonnegative integer');
+  if(mode==='live'&&env.TAX_SETUP_CONFIRMED!=='true')issues.push('Live tax setup has not been confirmed');
+  return issues;
+}
 function settings(env){
   const mode=env.CHECKOUT_MODE||'test',currency=(env.STORE_CURRENCY||'usd').toLowerCase();
   let origin;try{origin=new URL(env.STORE_URL).origin;}catch{return null;}
@@ -99,7 +112,7 @@ export function createCommerce({makeStripe=stripeClient}={}){
         const config=settings(env);
         if(path==='/api/catalogue'&&request.method==='GET'){
           const current=env.DB?await inventory(env.DB,env.CHECKOUT_MODE||'test',products):products;
-          return reply({products:current,revision:revision+':'+JSON.stringify(current.map(p=>[p.stock,p.variantStock])),updatedAt,checkout:{available:!!config,mode:env.CHECKOUT_MODE||'test',currency:'usd',freeShipping:env.SHIPPING_CENTS==='0'}});
+          return reply({products:current,revision:revision+':'+JSON.stringify(current.map(p=>[p.stock,p.variantStock])),updatedAt,checkout:{available:!!config,mode:env.CHECKOUT_MODE||'test',currency:'usd',freeShipping:env.SHIPPING_CENTS==='0',setupIssues:config?[]:checkoutSetupIssues(env)}});
         }
         if(!config)throw new CheckoutError('Checkout is being set up. Please try again later.',503);
         const stripe=makeStripe(env),db=env.DB;
