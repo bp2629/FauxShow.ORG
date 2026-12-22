@@ -64,3 +64,7 @@ Footer links open `#shipping`, `#returns`, and `#contact`. Their text is in the 
 See [LAUNCH.md](LAUNCH.md) for the current business details, the remaining account/tax steps, live-mode switch, receipts and manual fulfilment/tracking workflow. The operator is Cabeza Skateboards Limited Liability Company (Idaho LLC), with packing/shipping in New York. The privacy notice is at `#privacy` and includes the store's actual browser storage and service-provider practices. The order result page shows the order reference and support contact.
 
 `PRODUCT_TAX_CODE` in `wrangler.jsonc` is prepared for Stripe's verified Clothing & Footwear category (`txcd_30011000`). Prices are tax-exclusive. The current local launch configuration is prepared for live payments and automatic tax following your account-setup confirmation. Save live Stripe runtime secrets before deploying it. It does not register the business with tax authorities. See `LAUNCH.md` for the switch sequence.
+
+## Background texture
+
+`public/brand/evendotpattern.png` is the original transparent dot tile. The final `body` background rule in `public/index.html` repeats it at 501 × 496 CSS pixels over the existing cream colour. The export already has low-opacity dots, so no extra fading is applied. Cloudflare publishes it as a static brand asset.

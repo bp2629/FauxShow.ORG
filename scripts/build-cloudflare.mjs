@@ -9,7 +9,7 @@ async function copy(source,url){const target=assets+url;await fs.mkdir(path.dirn
 const manifest=JSON.parse(await fs.readFile('public/images/manifest.json','utf8'));
 for(const group of Object.values(manifest))for(const e of [group.cover,...group.gallery].filter(Boolean))await copy(e.path,e.url);
 for(const t of JSON.parse(await fs.readFile('public/audio/playlist.json','utf8'))){const bytes=await fs.readFile('public/audio/'+t.file),hash=createHash('sha256').update(bytes).digest('hex').slice(0,12);await copy('public/audio/'+t.file,'/audio/'+t.file.replace('.mp3','-'+hash+'.mp3'));}
-for(const name of ['cursive-logo.png','intro.gif'])await copy('public/brand/'+name,'/brand/'+name);
+for(const name of ['cursive-logo.png','intro.gif','evendotpattern.png'])await copy('public/brand/'+name,'/brand/'+name);
 await copy('public/fonts/hand-typewriter-2.ttf','/fonts/hand-typewriter-2.ttf');
 let source=await fs.readFile('dist/server/index.js','utf8');
 const jsLine=source.split('\n').find(l=>l.startsWith('const MUSIC_JS='));await fs.writeFile(assets+'/music.js',JSON.parse(jsLine.slice('const MUSIC_JS='.length,-1)));
