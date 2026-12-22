@@ -47,7 +47,7 @@ export function validateCart(cart,products){
   return result;
 }
 function checkoutParams(id,items,config,expires){
-  return {mode:'payment',payment_method_types:['card'],client_reference_id:id,metadata:{order_id:id,store:'fauxshow'},
+  return {mode:'payment',allowed_payment_method_types:['card'],client_reference_id:id,metadata:{order_id:id,store:'fauxshow'},
     line_items:items.map(i=>({quantity:i.qty,price_data:{currency:config.currency,unit_amount:i.unitAmount,product_data:{name:i.name,description:'Size: '+i.size+(i.option?' | '+i.optionName+': '+i.option:''),metadata:{product_id:i.id,size:i.size,option:i.option}}}})),
     shipping_address_collection:{allowed_countries:['US']},shipping_options:[{shipping_rate_data:{display_name:config.shipping===0?'Free US shipping':'US shipping',type:'fixed_amount',fixed_amount:{amount:config.shipping,currency:config.currency}}}],
     automatic_tax:{enabled:config.automaticTax},billing_address_collection:'required',expires_at:expires,
@@ -183,7 +183,7 @@ export function createCommerce({makeStripe=stripeClient}={}){
         return reply({error:'Method not allowed.'},405);
       }catch(error){
         if(error instanceof CheckoutError)return reply({error:error.message},error.status);
-        console.error('Checkout operation failed',error.type||error.name);
+        console.error('Checkout operation failed',{type:error.type||error.name,code:error.code||null,param:error.param||null,requestId:error.requestId||null});
         return reply({error:'Checkout could not be completed. Please try again. Your cart is saved.'},503);
       }
     },

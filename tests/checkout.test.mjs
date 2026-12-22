@@ -37,6 +37,7 @@ test('checkout uses catalogue prices, USD, free US-only shipping and the selecte
  const t=setup(),body=t.checkout();body.items[0].price=0.01;
  const response=await t.fetch('/api/checkout',body);assert.equal(response.status,200);
  const params=t.calls[0];assert.equal(params.line_items[0].price_data.unit_amount,5800);
+ assert.deepEqual(params.allowed_payment_method_types,['card']);assert.equal('payment_method_types' in params,false);
  assert.equal(params.line_items[0].price_data.product_data.description,'Size: s');
  assert.deepEqual(params.shipping_address_collection.allowed_countries,['US']);assert.equal(params.shipping_options[0].shipping_rate_data.fixed_amount.amount,0);
  assert.ok(params.expires_at>=Math.floor(Date.now()/1000)+1800);
