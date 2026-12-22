@@ -134,3 +134,7 @@ Keep the same events, Snapshot format, and signing secret. Push the configuratio
 ## Launch readiness update
 
 Use [LAUNCH.md](LAUNCH.md) as the current launch checklist. The business is Cabeza Skateboards Limited Liability Company, an Idaho single-member LLC, and orders are packed/shipped from New York. Both states' actual registration requirements must be reviewed; the earlier New York-only checklist was written before the LLC's state was clarified. Taxes and live payments remain disabled. Clothing tax-code preparation, Checkout policy links and the new privacy notice are ready to publish, but do not complete government registration or Stripe account activation.
+
+## Live switch now prepared
+
+You confirmed live Stripe Tax and payout setup are complete. The local `wrangler.jsonc` is now prepared with `CHECKOUT_MODE: live`, `STRIPE_AUTOMATIC_TAX: true`, and `TAX_SETUP_CONFIRMED: true`. Live credentials and the deployment are still pending. Before pushing, create a **live** Snapshot webhook at `https://www.fauxshow.org/api/stripe/webhook` and save the live API key plus live webhook signing secret as runtime Production secrets on `fauxshow-org`. Replacing keys before the code switch may temporarily pause checkout; pushing this configuration enables real payments. The integration's automated checks do not verify the account's tax registrations or actual live tax calculations.

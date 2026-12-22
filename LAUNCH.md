@@ -18,7 +18,7 @@
 - Confirmed order reference and support email on the order result page.
 - D1 stock reservations, signed payment/expiry notifications, cancellation and missed-event recovery.
 - Standard clothing category `txcd_30011000` (Stripe's “Clothing & Footwear”), with tax **added to** catalogue prices when automatic tax is enabled. Review category applicability before launch.
-- Test mode and automatic-tax-off remain configured. Live checkout is blocked until tax setup is explicitly confirmed.
+- Live mode, automatic tax and tax-setup confirmation are now prepared in the local configuration following your confirmation that live Stripe Tax and payouts are set up. The deployed site remains on its previous configuration until you push. Save live runtime secrets before pushing this change.
 
 ## 1. Resolve tax registrations before real sales
 
@@ -106,7 +106,7 @@ Only fulfil confirmed successful payments. Do not ship a pending, declined or ex
 - [ ] Verify email receipt branding and practise the manual fulfilment workflow.
 - [ ] Complete registration/Stripe verification and tax tests.
 
-## 7. Live switch (not done yet)
+## 7. Live switch (configuration prepared; credentials/deployment pending)
 
 After the above is complete:
 
@@ -114,7 +114,7 @@ After the above is complete:
    `https://www.fauxshow.org/api/stripe/webhook`
 2. Subscribe to `checkout.session.completed`, `checkout.session.expired`, and `checkout.session.async_payment_succeeded`.
 3. Save the live API key and live endpoint signing secret as `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in **fauxshow-org → Settings → Variables and secrets** (runtime **Production**, not **Builds**).
-4. In `wrangler.jsonc`, set `CHECKOUT_MODE` to `live`, `STRIPE_AUTOMATIC_TAX` to the verified setting, and `TAX_SETUP_CONFIRMED` to `true`. Leave `PRODUCT_TAX_CODE` at the reviewed clothing code unless the product category needs changing.
+4. The local `wrangler.jsonc` now has `CHECKOUT_MODE: live`, `STRIPE_AUTOMATIC_TAX: true`, and `TAX_SETUP_CONFIRMED: true`. This is prepared from your live tax-setup confirmation; it does not independently verify government registrations. `PRODUCT_TAX_CODE` is the reviewed clothing category.
 5. Commit/push and verify the deployed mode and prices. Changing keys and mode in separate steps can temporarily pause checkout; do it during a quiet period.
 6. Finish the last live-configuration review before advertising the store as open. Use Stripe's supported testing workflow; never use a real card to simulate a test payment.
 

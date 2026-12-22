@@ -11,10 +11,11 @@
     "STORE_URL": "https://www.fauxshow.org",
     "STORE_CURRENCY": "usd",
     "SHIPPING_CENTS": "0",
-    "CHECKOUT_MODE": "test",
-    "STRIPE_AUTOMATIC_TAX": "false",
+    "CHECKOUT_MODE": "live",
+    "STRIPE_AUTOMATIC_TAX": "true",
     "STORE_ALTERNATE_ORIGIN": "https://fauxshow.org",
-    "PRODUCT_TAX_CODE": "txcd_30011000"
+    "PRODUCT_TAX_CODE": "txcd_30011000",
+    "TAX_SETUP_CONFIRMED": "true"
   },
   "triggers": {
     "crons": [

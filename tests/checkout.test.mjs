@@ -16,7 +16,7 @@ function setup(){
  const sdk=new Stripe('sk_test_fixture');
  const stripe={webhooks:sdk.webhooks,checkout:{sessions:{
    async create(params,options){calls.push(params);if(keys.has(options.idempotencyKey))return sessions.get(keys.get(options.idempotencyKey));
-     const id='cs_test_'+crypto.randomUUID(),session={id,url:'https://checkout.stripe.com/c/pay/'+id,status:'open',payment_status:'unpaid',livemode:false,metadata:params.metadata,client_reference_id:params.client_reference_id,amount_subtotal:params.line_items.reduce((s,i)=>s+i.quantity*i.price_data.unit_amount,0),currency:'usd'};
+     const id='cs_test_'+crypto.randomUUID(),session={id,url:'https://checkout.stripe.com/c/pay/'+id,status:'open',payment_status:'unpaid',livemode:env.CHECKOUT_MODE==='live',metadata:params.metadata,client_reference_id:params.client_reference_id,amount_subtotal:params.line_items.reduce((s,i)=>s+i.quantity*i.price_data.unit_amount,0),currency:'usd'};
      keys.set(options.idempotencyKey,id);sessions.set(id,session);return session;
    },async retrieve(id){assert.ok(sessions.has(id));return sessions.get(id)},async expire(id){const s=sessions.get(id);if(s.status!=='open')throw Error('Already completed');s.status='expired';return s}
  }}};
@@ -27,7 +27,7 @@ function setup(){
  const fetch=(path,body)=>commerce.fetch(request(path,body),env,products,'revision','date');
  const checkout=(overrides={})=>({requestId:crypto.randomUUID(),items:[{id:'tee',size:'s',option:'',qty:1}],...overrides});
  const webhook=async(session,type='checkout.session.completed',valid=true)=>{
-   const payload=JSON.stringify({id:'evt_'+crypto.randomUUID(),type,livemode:false,data:{object:session}});
+   const payload=JSON.stringify({id:'evt_'+crypto.randomUUID(),type,livemode:session.livemode,data:{object:session}});
    const signature=await sdk.webhooks.generateTestHeaderStringAsync({payload,secret:valid?'whsec_fixture':'whsec_wrong',cryptoProvider:Stripe.createSubtleCryptoProvider()});
    return commerce.fetch(new Request('https://fauxshow.org/api/stripe/webhook',{method:'POST',body:payload,headers:{'Stripe-Signature':signature}}),env,products,'revision','date');
  };
@@ -143,4 +143,19 @@ test('automatic tax cannot be enabled without a configured product tax code',asy
  assert.equal(data.checkout.available,false);
  assert.ok(data.checkout.setupIssues.includes('PRODUCT_TAX_CODE must be configured before automatic tax is enabled'));
  assert.equal((await t.fetch('/api/checkout',t.checkout())).status,503);
+});
+test('a configured live checkout uses tax and its own inventory and confirms only live payment notifications',async()=>{
+ const t=setup();await t.fetch('/api/checkout',t.checkout());
+ const testSession=[...t.sessions.values()][0];Object.assign(testSession,{status:'complete',payment_status:'paid'});
+ await t.webhook(testSession);
+ Object.assign(t.env,{CHECKOUT_MODE:'live',STRIPE_SECRET_KEY:'sk_live_fixture',STRIPE_AUTOMATIC_TAX:'true',TAX_SETUP_CONFIRMED:'true'});
+ const body=t.checkout();assert.equal((await t.fetch('/api/checkout',body)).status,200);
+ assert.equal(t.calls.at(-1).automatic_tax.enabled,true);
+ const liveSession=[...t.sessions.values()].find(s=>s.livemode);assert.ok(liveSession);
+ Object.assign(liveSession,{status:'complete',payment_status:'paid'});
+ assert.equal((await t.webhook(liveSession)).status,200);
+ assert.equal(t.sql.prepare('SELECT state FROM orders WHERE id=?').get(body.requestId).state,'paid');
+ assert.equal(t.sql.prepare("SELECT COUNT(*) n FROM orders WHERE state='paid'").get().n,2);
+ assert.equal((await(await t.fetch('/api/catalogue')).json()).checkout.mode,'live');
+ assert.equal((await(await t.fetch('/api/catalogue')).json()).products[0].stock.s,0);
 });
