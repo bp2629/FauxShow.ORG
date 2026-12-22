@@ -67,4 +67,4 @@ See [LAUNCH.md](LAUNCH.md) for the current business details, the remaining accou
 
 ## Background texture
 
-`public/brand/evendotpattern.png` is the original transparent dot tile. The final `body` background rule in `public/index.html` repeats it at 250 CSS pixels wide, with the height scaled proportionally over the existing cream colour. The export already has low-opacity dots, so no extra fading is applied. Cloudflare publishes it as a static brand asset.
+`public/brand/evendotpattern.png` is the original transparent dot tile. The final `body` background rule in `public/index.html` repeats it at 125 CSS pixels wide, with the height scaled proportionally over the existing cream colour. The export already has low-opacity dots, so no extra fading is applied. Cloudflare publishes it as a static brand asset.
