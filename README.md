@@ -22,7 +22,7 @@ Regular sizes: xs, s, m, l, xl. Jean/Jeans sizes: 28, 29, 30, 31, 32, 33, 34.
 
 CSV fields containing commas must be quoted. A spreadsheet export handles this automatically. Invalid sizes, unknown options, inconsistent variant breakdowns, and duplicate product IDs stop the build before publication.
 
-Removing rows removes products. Carts are checked against the latest size/option stock and prices. Cart additions do not reserve or decrement shared inventory; checkout and paid-order stock deduction remain unconnected.
+Removing rows removes products. Carts are checked against the latest size/option stock and prices. Cart additions do not reserve stock. Once Stripe/D1 setup is complete, starting checkout reserves shared stock; confirmed payments consume it. CSV stock is the total quantity put on sale, with reservations and sales subtracted by D1. Increase CSV totals for restocks; do not manually subtract sales again. Keep product IDs stable. See `STRIPE-SETUP.md` for account setup and stock management.
 
 ## Files and commands
 
@@ -50,3 +50,7 @@ Run all checks with `node --test tests/*.test.mjs`.
 Place photos in `public/images/<Image Folder>/`. The CSV's Image Folder column maps each product to its folder. The first numbered photo is used for the main listing. `Cover.png` files are ignored. Numbered photos form the gallery in natural filename order (1, 2, … 10). Covers are excluded from the gallery. Add or replace photos, then build and publish. Originals are preserved; the build creates optimized WebP copies in ignored `.site-cache/` storage. Building requires Python with Pillow (`IMAGE_PYTHON` can select the Python executable).
 
 Full-resolution photos are kept locally and excluded from Git. Optimized copies in each product folder’s `.web/` directory and `public/images/manifest.json` are tracked for deployment. Source builds without originals reuse that manifest.
+
+## Stripe checkout
+
+See [STRIPE-SETUP.md](STRIPE-SETUP.md) for test keys, the D1 database, webhook setup, testing, and the separate live-mode launch checklist. The implementation is in `worker/commerce.mjs`; database schema is in `migrations/0001_orders.sql`.

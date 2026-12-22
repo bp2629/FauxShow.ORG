@@ -1,1 +1,19 @@
-{"name":"faux-show-store","private":true,"type":"module","scripts":{"build":"node scripts/build-cloudflare.mjs","test":"node --test tests/*.test.mjs","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"},"engines":{"node":">=22"}}
+{
+  "name": "faux-show-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-cloudflare.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "stripe": "^23.4.0"
+  }
+}

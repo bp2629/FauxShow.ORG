@@ -16,6 +16,6 @@ Local build: install Node.js 22+ and run `npm install`, then `npm run build`. Ru
 
 Product content is in catalogue.csv. New photos must be optimized locally using scripts/prepare-images.py (Python with Pillow), then commit the generated .web files and manifest. Add music to public/audio/playlist.json and place MP3 files in public/audio; the build includes them automatically.
 
-Checkout remains disabled. This deployment does not yet implement Stripe, persistent inventory, reservations, or paid orders. Inventory in the CSV is still static.
+Stripe Checkout and D1-backed reservations are implemented. Checkout stays unavailable until the database binding and Stripe secrets are configured. Follow `STRIPE-SETUP.md` before enabling test payments or live checkout.
 
-Never commit .env, .dev.vars, credentials, or payment secrets. Future payment credentials belong in Cloudflare runtime secrets.
+Never commit .env, .dev.vars, credentials, or payment secrets. Payment credentials belong in Cloudflare runtime secrets.
