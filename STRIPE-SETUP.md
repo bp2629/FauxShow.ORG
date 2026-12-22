@@ -124,3 +124,9 @@ https://fauxshow-org.ben-parker5531.workers.dev/api/stripe/webhook
 Keep the same event selections and Snapshot payload format. Editing the URL of the existing destination keeps its signing secret; if you create a different destination or rotate the secret, update `STRIPE_WEBHOOK_SECRET` in the actual `fauxshow-org` Worker's runtime secrets. Both Stripe secrets must be saved on that Worker.
 
 After nameservers are verified and the custom domain works, change `STORE_URL` back to `https://fauxshow.org` and `STORE_ALTERNATE_ORIGIN` back to `https://www.fauxshow.org`, update the existing sandbox webhook URL to the domain, and deploy. Do this separately from switching Stripe to live mode.
+
+## Checkout branding
+
+New Checkout Sessions apply Faux Show branding in `worker/commerce.mjs`: cream `#FEFBE6`, near-black `#111111` buttons, rectangular controls, Inconsolata monospace text, and the existing `/brand/cursive-logo.png` logo on the current store origin. Stripe's full-page Checkout supports selected fonts rather than the site's uploaded TTF. The original logo is used unchanged, including its white background. These per-session settings override the corresponding Dashboard defaults for this checkout; receipt and business-wide branding remain managed in Stripe.
+
+Open a **new** checkout after deploying branding changes. Existing open Sessions retain their original appearance. Return using Checkout's back button to cancel the preview and release the reserved items. The logo URL follows the checkout origin, including the temporary workers.dev address.

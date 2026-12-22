@@ -46,8 +46,10 @@ export function validateCart(cart,products){
   }
   return result;
 }
+// Hosted Checkout uses Stripe's supported typography and shape controls.
+const CHECKOUT_BRANDING={display_name:'Faux Show',background_color:'#FEFBE6',button_color:'#111111',border_style:'rectangular',font_family:'inconsolata'};
 function checkoutParams(id,items,config,expires){
-  return {mode:'payment',allowed_payment_method_types:['card'],client_reference_id:id,metadata:{order_id:id,store:'fauxshow'},
+  return {mode:'payment',allowed_payment_method_types:['card'],branding_settings:{...CHECKOUT_BRANDING,logo:{type:'url',url:config.origin+'/brand/cursive-logo.png'}},client_reference_id:id,metadata:{order_id:id,store:'fauxshow'},
     line_items:items.map(i=>({quantity:i.qty,price_data:{currency:config.currency,unit_amount:i.unitAmount,product_data:{name:i.name,description:'Size: '+i.size+(i.option?' | '+i.optionName+': '+i.option:''),metadata:{product_id:i.id,size:i.size,option:i.option}}}})),
     shipping_address_collection:{allowed_countries:['US']},shipping_options:[{shipping_rate_data:{display_name:config.shipping===0?'Free US shipping':'US shipping',type:'fixed_amount',fixed_amount:{amount:config.shipping,currency:config.currency}}}],
     automatic_tax:{enabled:config.automaticTax},billing_address_collection:'required',expires_at:expires,
